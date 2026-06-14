@@ -6,7 +6,20 @@ let totalDistance = 0;
 let turns = 0;
 let bumps = 0;
 
+async function move(heading, speed, time) {
+  await roll(heading, speed, time);
+  totalDistance += speed * time;
+}
+
 async function startProgram() {
   await speak("Starting obstacle course", false);
   setMainLed({ r: 0, g: 200, b: 120 });
+
+  await move(0, 60, 2);
+  turns++;
+
+  await move(90, 60, 1.5);
+  turns++;
+
+  await move(0, 60, 2.5);
 }
