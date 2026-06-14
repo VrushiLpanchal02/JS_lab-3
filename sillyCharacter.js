@@ -9,4 +9,18 @@ function updateDescription() {
   document.getElementById("characterDescription").innerText = description;
 }
 
+function generateRandomCharacter() {
+  const names = ["Captain Waffles", "Sir Pickle", "Lady Banana"];
+  const foods = ["tacos", "sushi", "waffles"];
+
+  characterName = names[Math.floor(Math.random() * names.length)];
+  age = Math.floor(Math.random() * 80) + 5;
+  favoriteFood = foods[Math.floor(Math.random() * foods.length)];
+  isSuperhero = Math.random() > 0.5;
+
+  updateDescription();
+}
+
+document.querySelector("#generateButton").addEventListener("click", generateRandomCharacter);
+
 updateDescription();
