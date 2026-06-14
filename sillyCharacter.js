@@ -21,6 +21,36 @@ function generateRandomCharacter() {
   updateDescription();
 }
 
+function increaseAge() {
+  age++;
+  updateDescription();
+}
+
+function decreaseAge() {
+  if (age > 0) {
+    age--;
+  }
+  updateDescription();
+}
+
+function updateCharacter() {
+  const newName = document.querySelector("#nameInput").value;
+  const newAge = parseInt(document.querySelector("#ageInput").value);
+
+  if (newName) {
+    characterName = newName;
+  }
+
+  if (!isNaN(newAge)) {
+    age = newAge;
+  }
+
+  updateDescription();
+}
+
 document.querySelector("#generateButton").addEventListener("click", generateRandomCharacter);
+document.querySelector("#increaseAgeButton").addEventListener("click", increaseAge);
+document.querySelector("#decreaseAgeButton").addEventListener("click", decreaseAge);
+document.querySelector("#updateButton").addEventListener("click", updateCharacter);
 
 updateDescription();
