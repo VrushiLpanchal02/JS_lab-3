@@ -30,6 +30,8 @@ async function startProgram() {
 
   await move(0, 60, 2.5);
 
+  await roll(0, 0, 0.3);
+
   console.log("Distance:", totalDistance.toFixed(1));
   console.log("Turns:", turns);
   console.log("Collisions:", bumps);
